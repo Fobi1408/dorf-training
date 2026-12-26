@@ -84,7 +84,16 @@ function figure(cv,id,n){const c=cv.getContext('2d'),R=box(c),P=POSE[id],q=P.a[n
  L(q.s,q.h,4,'#f0b98d');const[hx,hy]=q.h;R(hx-4,hy-5,9,10,'#f0b98d');R(hx-5,hy-4,11,8,'#f0b98d');
  if(P.pr==='mat'&&id!=='bird'){R(hx-6,hy-4,4,9,'#5a3423')}else{R(hx-5,hy-6,9,3,'#5a3423');R(hx-6,hy-4,4,7,'#5a3423');R(hx+3,hy-1,1,2,'#1b1626')}
  L(q.s,q.e,4,'#1f6f51');L(q.e,q.w,3,'#f0b98d');if(P.an){if(P.pr==='door')L(q.w,P.an,1,'#d8342b');R(q.w[0]-2,q.w[1]-2,4,5,'#1b1626');R(P.an[0]-1,P.an[1]-2,3,4,'#1b1626')}}
-function paint(root){root.querySelectorAll('canvas[data-hero]').forEach(cv=>{const c=cv.getContext('2d');c.clearRect(0,0,44,26);hero(c,5,6,S.worn,level(),S.tiers);dog(c,27,14,S.worn,S.tiers)});
+/* Muskelbild: vorn links, hinten rechts. Flächen sind Abstand zur Mitte, Höhe, Breite, Länge und werden gespiegelt. */
+const FRONT={chest:[[1,18,7,5],[2,23,5,1]],delt:[[8,16,3,2],[9,18,3,4]],biceps:[[9,23,3,7]],abs:[[0,26,3,12]],oblique:[[4,27,3,9]],quad:[[2,43,6,10],[3,53,4,4]]};
+const BACK={trap:[[0,12,2,3],[0,15,6,4],[0,19,4,4],[0,23,2,4]],rdelt:[[8,16,3,2],[9,18,3,4]],triceps:[[9,23,3,7]],lat:[[5,21,3,4],[3,25,5,5],[3,30,3,3]],erector:[[0,28,2,9]],glute:[[1,38,7,6]],ham:[[2,46,5,10]],calf:[[2,59,5,7],[3,66,3,2]]};
+function muscles(cv,id){const c=cv.getContext('2d'),R=box(c),e=PLAN.ex[id],main=e.m.split(' '),help=e.m2.split(' ');R(0,0,96,80,'#dcebe6');
+ [[26,FRONT],[70,BACK]].forEach(([x,set],n)=>{const P=(d,y,w,h,f)=>{R(x+d,y,w,h,f);R(x-d-w,y,w,h,f)},b='#f3dcc8',l='#d3b299';
+  P(0,2,4,10,b);P(4,3,1,7,b);if(n)P(0,2,5,6,'#5a3423');else{P(0,2,5,2,'#5a3423');R(x-3,6,1,2,'#1b1626');R(x+2,6,1,2,'#1b1626')}
+  P(0,12,2,3,b);P(0,15,8,18,b);P(0,33,7,5,b);P(0,38,8,6,b);P(8,16,4,15,b);P(9,31,3,8,b);P(9,39,3,4,b);P(1,44,7,13,b);P(2,57,5,14,b);P(2,71,6,3,b);P(8,23,1,18,l);R(x,16,1,21,l);
+  for(const[k,a]of Object.entries(set))a.forEach(([d,y,w,h])=>{if(main.includes(k))P(d,y,w,h,'#cf2f2a');else if(help.includes(k)){P(d,y,w,h,'#f2a14a');for(let j=0;j<h;j++)for(let i=j%2;i<w;i+=2)P(d+i,y+j,1,1,'#d97f22')}});
+  if(set===FRONT&&(main.includes('abs')||help.includes('abs')))[29,33].forEach(y=>P(0,y,3,1,b))})}
+function paint(root){root.querySelectorAll('canvas[data-mus]').forEach(cv=>muscles(cv,cv.dataset.mus));root.querySelectorAll('canvas[data-hero]').forEach(cv=>{const c=cv.getContext('2d');c.clearRect(0,0,44,26);hero(c,5,6,S.worn,level(),S.tiers);dog(c,27,14,S.worn,S.tiers)});
  root.querySelectorAll('canvas[data-fig]').forEach(cv=>{const[id,n]=cv.dataset.fig.split(':');figure(cv,id,+n)});
  root.querySelectorAll('canvas[data-foe]').forEach(cv=>{const c=cv.getContext('2d');c.clearRect(0,0,20,16);sprite(c,FOES[+cv.dataset.foe],2,2)});
  root.querySelectorAll('canvas[data-item]').forEach(cv=>{const id=cv.dataset.item,c=cv.getContext('2d'),kind=ITEMS.find(i=>i[0]===id)[3];

@@ -28,3 +28,5 @@ nav{position:fixed;inset:auto 0 0;z-index:2;display:flex;background:var(--ink);p
 .ware{display:flex;flex-direction:column}.ware canvas{border:5px solid transparent;margin-bottom:6px}.ware button{padding-inline:8px}.pips{display:flex;gap:4px;margin:6px 0 2px}.pips i{height:9px;flex:1;background:var(--line)}
 .ranks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;padding:0;margin:0}.ranks li{border:4px solid;padding:6px 8px;font-weight:650;line-height:1.25}
 .foe .team{display:block;width:176px;margin-top:12px}
+.pic.three{grid-template-columns:repeat(3,1fr);max-width:900px}
+@media(max-width:560px){.pic.three{grid-template-columns:1fr 1fr}}
