@@ -20,15 +20,22 @@ const notes=()=>S.log.reduce((n,l)=>n+(l.note?.trim()?1:0)+Object.values(l.ex||{
 const kinds=k=>S.log.filter(l=>l.kind===k).length;
 const weekKey=d=>{const x=date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
 function balanced(){const w={};S.log.forEach(l=>{(w[weekKey(l.d)]??=new Set()).add(l.kind)});return Object.values(w).some(s=>s.size===3)}
+/* Ausgerüstet bleibt, wenn später etwas abgelegt wird. equipped merkt sich das im Spielstand. */
+const dressed=()=>['Held','Micki','Darla'].every(k=>S.worn.some(i=>ITEM[i]?.who===k));
 const BADGES=[
  ['start','Aufgebrochen','Den ersten Tag eintragen','#5b8f3c','..x..|.xxx.|xxxxx|..x..|..x..',()=>S.log.length>0],
+ ['ways','Zwei Wege','Training A und B je einmal schaffen','#2f7f8f','x...x|.x.x.|..x..|..x..|..x..',()=>kinds('kraft')>=2],
+ ['tech','Saubere Technik','Bei einer Übung alle Sätze sauber mit der höchsten Zahl schaffen','#3a7d2c','....x|...xx|x.xx.|xxx..|.x...',()=>units().some(l=>Object.values(l.ex||{}).some(x=>x.s&&x.top&&!x.q))],
+ ['kraft10','Eingespielt','Insgesamt zehn Krafttrainings','#a8423b','x...x|xx.xx|xxxxx|xx.xx|x...x',()=>kinds('kraft')>=10],
  ['pause1','Gut geruht','Einen Pausentag nehmen','#4a6fa5','.xxx.|xx...|xx...|xx...|.xxx.',()=>kinds('pause')>0],
  ['pause5','Kluge Pause','Insgesamt fünf Pausentage nehmen','#35507f','xxxxx|...x.|..x..|.x...|xxxxx',()=>kinds('pause')>=5],
  ['walk5','Dorfspaziergang','Insgesamt fünf Gehtage','#2f8f6b','.x...|.x.x.|...x.|.x...|.x...',()=>kinds('gehen')>=5],
  ['walk20','Wanderfreund','Insgesamt zwanzig Gehtage','#1f6f51','..x..|.xxx.|.x.x.|xx.xx|x...x',()=>kinds('gehen')>=20],
  ['mix','Gute Mischung','In einer Woche Kraft, Gehen und Pause','#a06a1f','xx...|xx.xx|...xx|.xx..|.xx..',balanced],
  ['diary','Tagebuch','Insgesamt fünf Notizen schreiben','#7a5a9a','xxxx.|x..x.|xxxx.|x..x.|xxxx.',()=>notes()>=5],
+ ['gear','Ausgerüstet','Held, Micki und Darla tragen je einen Gegenstand','#b86a2a','xxxxx|xxxxx|xxxxx|.xxx.|..x..',()=>!!S.equipped||dressed()],
  ['foe1','Erster Lichtblick','Den ersten Gegner vertreiben','#c08a1a','x.x.x|.xxx.|xxxxx|.xxx.|x.x.x',()=>S.won>0],
+ ['foe3','Halbzeit','Drei Gegner vertreiben','#6a4a9c','xxxx.|xxxx.|xxxx.|x....|x....',()=>S.won>=3],
  ['foe6','Freies Dorf','Alle sechs Gegner vertreiben','#c23a2e','x.x.x|xxxxx|xxxxx|.xxx.|xxxxx',()=>S.won>=6]];
 const earned=()=>BADGES.filter(b=>b[5]()).map(b=>b[0]);
 const newBadges=old=>{const n=BADGES.filter(b=>b[5]()&&!old.includes(b[0]));return n.length?` <b>Neues Abzeichen: ${n.map(b=>b[1]).join(', ')}.</b>`:''};

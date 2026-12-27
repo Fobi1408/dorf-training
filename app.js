@@ -110,6 +110,7 @@ function restore(txt){let o;try{o=JSON.parse(txt)}catch(e){}if(valid(o)){S=load(
 async function give(name,type,text){const f=new File([text],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true}
 const wearOn=id=>{const k=slot(ITEM[id].kind);S.worn=S.worn.filter(x=>x!==id&&(!ITEM[x]||slot(ITEM[x].kind)!==k));S.worn.push(id)};
+const kit=had=>{if(dressed())S.equipped=true;save();msg=newBadges(had);draw(msg?1:0)};
 const ACT={
  range(v){range=+v;picked='';draw()},pet(n){petCat(+n);if(S.today?.t0==null)scrollTo(0,0)},sky(){sky=((sky??-1)+1)%12;draw()},
  beat(id){if(beat?.id===id)beat=null;else startBeat(id);draw()},sound(){S.sound=!S.sound;if(S.sound&&beat)startBeat(beat.id);save();draw()},
@@ -129,8 +130,8 @@ const ACT={
  finish(){const t=S.today;t.rec==='gehen'?book({kind:'gehen',full:true,after:t.after,cmp:t.cmp,min:mins(t)}):finishStrength()},
  next(){S.offset++;save();draw(1)},fight(){if(S.bricks>=10&&S.won<6){const f=STAGES[S.won][1],had=earned();S.bricks-=10;S.won++;shelf=null;S.coins+=50;save();msg=`<b>${f} ist vertrieben.</b> Dafür gibt es 50 Münzen extra.${RANKS[S.won]?` Im Laden gibt es jetzt die Farbe ${RANKS[S.won][1]} (${RANKS[S.won][0]}).`:''}${newBadges(had)}</p>${chapter(S.won)}<p hidden>`;tab='dorf';draw(1)}},
  shelf(v){shelf=+v;draw()},
- buy(id){const i=ITEM[id];if(i&&free(i.rank)&&S.coins>=i.price&&!S.own.includes(id)){S.coins-=i.price;S.own.push(id);wearOn(id);save();draw()}},
- wear(id){if(S.worn.includes(id))S.worn=S.worn.filter(x=>x!==id);else wearOn(id);save();draw()},
+ buy(id){const i=ITEM[id];if(i&&free(i.rank)&&S.coins>=i.price&&!S.own.includes(id)){const had=earned();S.coins-=i.price;S.own.push(id);wearOn(id);kit(had)}},
+ wear(id){const had=earned();if(dressed())S.equipped=true;if(S.worn.includes(id))S.worn=S.worn.filter(x=>x!==id);else wearOn(id);kit(had)},
  async backup(){const old=S.saved;S.saved=day();if(await give('nebeldorf-'+day()+'.json','application/json',JSON.stringify(S))){save();msg='Sicherung erstellt.'}else S.saved=old;draw(1)},
  async copy(){const x=JSON.stringify(S);try{await navigator.clipboard.writeText(x);msg='Sicherung kopiert. Füge sie zum Beispiel in Notizen ein.'}catch(e){msg='Bitte den Text im Feld unten markieren und kopieren.'}draw(1);$('bk').value=x},
  restore(){restore($('bk').value)},wipe(){if(PROBE){S=fresh();save();tab='heute';draw(1)}}};
