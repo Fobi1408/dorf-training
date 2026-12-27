@@ -25,5 +25,5 @@ const RANKS=[['Einfach','Grau','#8c98a3'],['Gut','Grün','#3fa45b'],['Selten','B
 const UPGRADE=[30,45,60,80,100]; // Münzen bis zur jeweils nächsten Stufe
 const SLOT={hat:'kopf',crown:'kopf',sword:'hand',lamp:'hand'}; // pro Platz nur ein Gegenstand
 const ITEMS=[['sword','Schwert',50,'Held'],['shield','Schild',60,'Held'],['bow','Bogen',70,'Held'],['hat','Strohhut',40,'Held'],['cape','Umhang',80,'Held'],['lamp','Laterne',100,'Held'],['armor','Rüstung',160,'Held'],['crown','Krone',300,'Held'],
- ['neck','Halstuch',50,'Micki'],['helm','Katzenhelm',120,'Micki'],['flowers','Blumen',60,'Dorf'],['fence','Zaun',70,'Dorf'],['lights','Wegelampen',90,'Dorf'],['flags','Wimpel',110,'Dorf'],['tree','Kirschbaum',150,'Dorf']];
+ ['neck','Halstuch',50,'Micki'],['helm','Katzenhelm',120,'Micki'],['neck2','Halstuch',50,'Darla'],['helm2','Katzenhelm',120,'Darla'],['flowers','Blumen',60,'Dorf'],['fence','Zaun',70,'Dorf'],['lights','Wegelampen',90,'Dorf'],['flags','Wimpel',110,'Dorf'],['tree','Kirschbaum',150,'Dorf']];
 const RULE={full:20,small:5,bricksPerStage:10,bricksPerWeek:5,daysPerLevel:5};
