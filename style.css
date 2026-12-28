@@ -12,7 +12,7 @@ main{background:var(--panel);padding:26px max(20px,env(safe-area-inset-right,0px
 button,input,textarea,select{font:inherit;color:inherit}button{min-height:52px;border:3px solid var(--ink);border-radius:0;background:#fff;padding:8px 16px;font-weight:650;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--ink)}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button.go{background:var(--go);color:#fff}button.on{background:var(--gold)}button.stop{color:var(--red);border-color:var(--red);box-shadow:0 4px 0 var(--red)}button:disabled{opacity:.42;cursor:default}
 :focus-visible{outline:4px solid #2c86c9;outline-offset:2px}.big{width:100%;margin-top:14px;font-size:20px;min-height:60px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.row button{flex:1 1 110px}.pain{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin-bottom:8px}.pain button{padding:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.row button{flex:1 1 110px}.row.wide button{flex-basis:200px}.pain{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin-bottom:8px}.pain button{padding:0}
 input[type=text],textarea{width:100%;min-height:52px;border:3px solid var(--line);border-radius:0;background:#fff;padding:10px 12px;font-size:17px}textarea{min-height:84px}label{display:block;margin-bottom:12px}
 input[type=file]{display:block;width:100%;max-width:100%}
 .check{display:flex;gap:12px;align-items:center;min-height:48px}input[type=checkbox]{width:28px;height:28px;flex:none;accent-color:var(--go)}
